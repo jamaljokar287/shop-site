@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f7f7f7; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    form { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; }
+    input { width: 100%; padding: 0.6rem; margin: 0.4rem 0 1rem; box-sizing: border-box; }
+    button { width: 100%; padding: 0.7rem; background: #111; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .error { color: #b00020; margin-bottom: 1rem; }
+    p { text-align: center; }
+  </style>
+</head>
+<body>
+  <form method="POST" action="/login">
+    <h2>Login</h2>
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button type="submit">Login</button>
+    <p>No account? <a href="/signup">Sign up</a></p>
+  </form>
+</body>
+</html>

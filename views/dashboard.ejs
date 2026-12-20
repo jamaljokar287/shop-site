@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7f7f7; color: #222; }
+    header { background: #111; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header form button { background: #444; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); padding: 1rem; }
+    .card img { width: 100%; height: 140px; object-fit: cover; border-radius: 4px; }
+    .card button { margin-top: 0.5rem; width: 100%; padding: 0.5rem; background: #111; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .cart { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); height: fit-content; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+    .cart-item button { background: transparent; border: none; color: #b00020; cursor: pointer; }
+    .checkout { width: 100%; margin-top: 1rem; padding: 0.7rem; background: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .success { background: #d4edda; color: #155724; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Dashboard</strong> — Hi, <%= user.name %></div>
+    <form method="POST" action="/logout"><button type="submit">Logout</button></form>
+  </header>
+
+  <div class="container">
+    <div>
+      <% if (req.query.order === 'success') { %>
+        <div class="success">Order placed successfully!</div>
+      <% } %>
+      <h2>Products</h2>
+      <div class="grid">
+        <% products.forEach(p => { %>
+          <div class="card">
+            <img src="<%= p.image %>" alt="<%= p.name %>">
+            <h3><%= p.name %></h3>
+            <p><%= p.description %></p>
+            <p><strong>$<%= p.price.toFixed(2) %></strong></p>
+            <form method="POST" action="/cart/add">
+              <input type="hidden" name="productId" value="<%= p.id %>">
+              <button type="submit">Add to Cart</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="cart">
+      <h2>Your Cart</h2>
+      <% if (cart.length === 0) { %>
+        <p>Your cart is empty.</p>
+      <% } else { %>
+        <% cart.forEach(item => { %>
+          <div class="cart-item">
+            <span><%= item.name %> x<%= item.qty %></span>
+            <span>$<%= (item.price * item.qty).toFixed(2) %></span>
+            <form method="POST" action="/cart/remove">
+              <input type="hidden" name="productId" value="<%= item.id %>">
+              <button type="submit">✕</button>
+            </form>
+          </div>
+        <% }) %>
+        <p><strong>Total: $<%= cartTotal.toFixed(2) %></strong></p>
+        <form method="POST" action="/checkout">
+          <button class="checkout" type="submit">Checkout</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

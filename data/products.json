@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Classic White Tee",
+    "category": "Clothes",
+    "price": 25.00,
+    "image": "https://via.placeholder.com/250x250?text=White+Tee",
+    "description": "100% cotton crew neck t-shirt."
+  },
+  {
+    "id": 2,
+    "name": "Denim Jacket",
+    "category": "Clothes",
+    "price": 79.99,
+    "image": "https://via.placeholder.com/250x250?text=Denim+Jacket",
+    "description": "Vintage wash denim jacket."
+  },
+  {
+    "id": 3,
+    "name": "Running Sneakers",
+    "category": "Shoes",
+    "price": 120.00,
+    "image": "https://via.placeholder.com/250x250?text=Running+Shoes",
+    "description": "Lightweight mesh runners."
+  },
+  {
+    "id": 4,
+    "name": "Leather Boots",
+    "category": "Shoes",
+    "price": 160.00,
+    "image": "https://via.placeholder.com/250x250?text=Leather+Boots",
+    "description": "Full-grain leather boots."
+  }
+]
